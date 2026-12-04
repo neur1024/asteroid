@@ -2,6 +2,7 @@ import pygame
 
 from circleshape import CircleShape
 from constants import LINE_WIDTH
+from logger import log_event
 
 
 class Asteroid(CircleShape):
@@ -18,3 +19,14 @@ class Asteroid(CircleShape):
 
     def update(self, dt: float) -> None:
         self.position += (self.velocity * dt)
+
+'''
+    def collides_with(self, other):
+        for self in self.position:
+            if self.position.distance_to(other.position) < (self.radius + other.radius):
+                log_event("asteroid_shot")
+                #self.kill()
+                #other.kill()
+                pygame.sprite.Sprite.kill(self)
+                pygame.sprite.Sprite.kill(other)
+'''
